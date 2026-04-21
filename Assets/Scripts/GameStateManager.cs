@@ -10,6 +10,7 @@ public class GameStateManager : MonoBehaviour
     
     private static GameState _currentState = GameState.Playing;
     private bool _isRedLight = false;
+    private bool _hasKnockback = false;
     private bool _isPlayerMoving = false;
     [FormerlySerializedAs("VictoryScreen")] public GameObject victoryScreen;
     public AudioSource onDetectionSound;
@@ -25,12 +26,14 @@ public class GameStateManager : MonoBehaviour
     {
         SkeletonController.watchState += HandleSkeletonState;
         PlayerController.movingState += HandlePlayerMovement;
+        PlayerController.knockbackState += HandleKnockBackState;
     }
 
     private void OnDisable()
     {
         SkeletonController.watchState -= HandleSkeletonState;
         PlayerController.movingState -= HandlePlayerMovement;
+        PlayerController.knockbackState -= HandleKnockBackState;
     }
     
     // on signal event functions
@@ -39,6 +42,11 @@ public class GameStateManager : MonoBehaviour
         Debug.Log($"do something on skeleton update: {isWatching}");
         _isRedLight = isWatching;
         PunishMovement();
+    }
+
+    private void HandleKnockBackState(object sender, bool hasKnockback)
+    {
+        _hasKnockback = hasKnockback;
     }
     
     private void HandlePlayerMovement(object sender, bool isMoving)
@@ -49,7 +57,8 @@ public class GameStateManager : MonoBehaviour
 
     private void PunishMovement()
     {
-        if (_isPlayerMoving && _isRedLight && _currentState == GameState.Playing)
+        if (_isPlayerMoving && _isRedLight && _currentState == GameState.Playing 
+            && ! _hasKnockback)
         {
             // fly player backwards
             PlayerController.Instance.AddForce(Vector3.back,pushBackForce);
@@ -78,6 +87,6 @@ public class GameStateManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        PunishMovement();
     }
 }

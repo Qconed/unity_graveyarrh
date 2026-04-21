@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public static EventHandler<bool> movingState;
+    public static EventHandler<bool> knockbackState;
 
     private bool _wasMoving;
     private CharacterController _charcontrol;
@@ -48,6 +49,7 @@ public class PlayerController : MonoBehaviour
     // apply a force to the character controller movement as an additonal velocity
     public void AddForce(Vector3 direction, float magnitude)
     {
+        knockbackState?.Invoke(this,true); // notify of knocback
         direction.Normalize();
         _impact = direction * magnitude;
     }
@@ -55,9 +57,13 @@ public class PlayerController : MonoBehaviour
     void ApplyImpact()
     {
         // apply external forces (for knockback)
-        if(_impact.magnitude < 0.2f)
+        if (_impact.magnitude < 0.2f)
+        {
             _impact = Vector3.zero; // when no longer strong enough impact to budge, reset to zero 
-        
+            knockbackState?.Invoke(this,false); // notify of end of knocback
+            
+        }
+
         // damp the impact progressively (percentage by percentage)
         _impact = Vector3.Lerp(_impact, Vector3.zero, damping * Time.deltaTime); // take the impact value form impact to zero every "damping" frames
     }
