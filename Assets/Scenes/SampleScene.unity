@@ -2609,6 +2609,7 @@ GameObject:
   - component: {fileID: 1213711563}
   - component: {fileID: 1213711562}
   - component: {fileID: 1213711566}
+  - component: {fileID: 1213711567}
   m_Layer: 0
   m_Name: SkeletonHinge
   m_TagString: Untagged
@@ -2711,6 +2712,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1213711567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1213711560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bc7fa63781c449e9c5d0ab48ab064e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  watchTime: 2
 --- !u!1 &1290601605
 GameObject:
   m_ObjectHideFlags: 0
