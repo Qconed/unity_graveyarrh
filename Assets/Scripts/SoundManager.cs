@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
-    public AudioSource onDetectionSound;
     public AudioSource onRotateSound;
-    
+
     // Signals subscribing and unsubscribing
     private void OnEnable()
     {

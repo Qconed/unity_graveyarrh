@@ -12,6 +12,7 @@ public class GameStateManager : MonoBehaviour
     private bool _isRedLight = false;
     private bool _isPlayerMoving = false;
     [FormerlySerializedAs("VictoryScreen")] public GameObject victoryScreen;
+    public AudioSource onDetectionSound;
 
     public void Awake()
     {
@@ -52,6 +53,7 @@ public class GameStateManager : MonoBehaviour
         {
             // fly player backwards
             PlayerController.Instance.AddForce(Vector3.back,pushBackForce);
+            onDetectionSound.Play();
         }
     }
     

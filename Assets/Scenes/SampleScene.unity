@@ -1643,6 +1643,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
   pushBackForce: 80
   victoryScreen: {fileID: 404278582}
+  onDetectionSound: {fileID: 1509238140}
 --- !u!4 &496286090
 Transform:
   m_ObjectHideFlags: 0
@@ -2242,7 +2243,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c25efeff24c962e5db21b341d443e9ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  onDetectionSound: {fileID: 1509238140}
   onRotateSound: {fileID: 1675880217}
 --- !u!4 &838803648
 Transform:
@@ -2551,7 +2551,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 360bd415c830cf995beae5f44aa48a4e, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.1
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -4073,7 +4073,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 540d2a7d7c91929f5ae04386852c5bc3, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 3
   Loop: 0
   Mute: 0
