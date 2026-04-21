@@ -173,8 +173,17 @@ namespace StarterAssets
 				inputDirection = transform.right * _input.move.x + transform.forward * _input.move.y;
 			}
 
+			// final movement input speed
+			Vector3 movementInput = inputDirection.normalized * (_speed * Time.deltaTime) +
+			                        new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime;
+
+			Vector3 externalImpact = PlayerController.Instance.GetImpact();
+			if (externalImpact.magnitude > 0.2f) // if impact not null, override the user movement input
+			{
+				movementInput = Vector3.zero;
+			}
 			// move the player
-			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+			_controller.Move(movementInput + externalImpact * Time.deltaTime);
 		}
 
 		private static float ClampAngle(float lfAngle, float lfMin, float lfMax)

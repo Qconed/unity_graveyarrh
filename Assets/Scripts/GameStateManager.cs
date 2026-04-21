@@ -6,16 +6,20 @@ public enum GameState {Playing, Victory}
 public class GameStateManager : MonoBehaviour
 {
     public static GameStateManager Instance { get; set; }
+    public float pushBackForce = 10f;
     
     private static GameState _currentState = GameState.Playing;
+    private bool _isRedLight = false;
+    private bool _isPlayerMoving = false;
     [FormerlySerializedAs("VictoryScreen")] public GameObject victoryScreen;
 
-    private void Awake()
+    public void Awake()
     {
         if (Instance == null)
             Instance = this;
     }
-
+    
+    // Signals subscribing and unsubscribing
     private void OnEnable()
     {
         SkeletonController.watchState += HandleSkeletonState;
@@ -27,17 +31,30 @@ public class GameStateManager : MonoBehaviour
         SkeletonController.watchState -= HandleSkeletonState;
         PlayerController.movingState -= HandlePlayerMovement;
     }
-
+    
+    // on signal event functions
     private void HandleSkeletonState(object sender, bool isWatching)
     {
         Debug.Log($"do something on skeleton update: {isWatching}");
+        _isRedLight = isWatching;
+        PunishMovement();
     }
-
+    
     private void HandlePlayerMovement(object sender, bool isMoving)
     {
         Debug.Log($" Player is moving ? {isMoving}");
+        _isPlayerMoving = isMoving;
     }
 
+    private void PunishMovement()
+    {
+        if (_isPlayerMoving && _isRedLight && _currentState == GameState.Playing)
+        {
+            // fly player backwards
+            PlayerController.Instance.AddForce(Vector3.back,pushBackForce);
+        }
+    }
+    
     public void ChangeState(GameState newState)
     {
         _currentState = newState;
@@ -55,8 +72,7 @@ public class GameStateManager : MonoBehaviour
                 break;
         }
     }
-    
-
+        
     // Update is called once per frame
     void Update()
     {
