@@ -119,6 +119,24 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &24321909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+  m_PrefabInstance: {fileID: 1384564842}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &24321916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24321909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439ef59f741b45648a8d45fc7c1150f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  movementThreshold: 0.1
 --- !u!4 &31729603 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3257687236166984786, guid: e0196f9d4b8478e5bb882811a001981e, type: 3}
@@ -1625,7 +1643,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a64e9868d002ba579afdaaa18b004cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
-  VictoryScreen: {fileID: 0}
+  victoryScreen: {fileID: 0}
 --- !u!4 &496286090
 Transform:
   m_ObjectHideFlags: 0
@@ -3071,6 +3089,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 24321916}
     - targetCorrespondingSourceObject: {fileID: 5393215578589016642, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 376930248}

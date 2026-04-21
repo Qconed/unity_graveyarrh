@@ -19,16 +19,23 @@ public class GameStateManager : MonoBehaviour
     private void OnEnable()
     {
         SkeletonController.watchState += HandleSkeletonState;
+        PlayerController.movingState += HandlePlayerMovement;
     }
 
     private void OnDisable()
     {
         SkeletonController.watchState -= HandleSkeletonState;
+        PlayerController.movingState -= HandlePlayerMovement;
     }
 
     private void HandleSkeletonState(object sender, bool isWatching)
     {
-        Debug.Log("do something on skeleton update");
+        Debug.Log($"do something on skeleton update: {isWatching}");
+    }
+
+    private void HandlePlayerMovement(object sender, bool isMoving)
+    {
+        Debug.Log($" Player is moving ? {isMoving}");
     }
 
     public void ChangeState(GameState newState)
