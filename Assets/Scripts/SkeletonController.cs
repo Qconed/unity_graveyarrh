@@ -7,7 +7,7 @@ public class SkeletonController : MonoBehaviour
     private Animator _animator;
     private bool _isWatching = false;
 
-    public float watchTime = 2.0f; 
+    public float watchTime = 1.2f; 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,7 +22,7 @@ public class SkeletonController : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(2.0f); // set a timer the compiler will automatically come back to (like an oven)
+            yield return new WaitForSeconds(watchTime); // set a timer the compiler will automatically come back to (like an oven)
 
             _isWatching = !_isWatching;
             _animator.SetBool(IsWatchingHash,_isWatching);
