@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 public class SkeletonController : MonoBehaviour
 {
+    public static EventHandler<bool> watchState;
     private static readonly int IsWatchingHash = Animator.StringToHash("isWatching"); // looking up via string names is inefficient, better to look via hashes
     private Animator _animator;
     private bool _isWatching = false;
@@ -13,7 +15,7 @@ public class SkeletonController : MonoBehaviour
     void Start()
     {
         _animator = GetComponent<Animator>(); // from gameobject, grab the animator component
-        
+        watchState?.Invoke(this, _isWatching); // check if any listening with ? , then send and take the updated value. "this" is the sender
         StartCoroutine(ToggleKeepWatchRoutine());
     }
 
@@ -26,6 +28,7 @@ public class SkeletonController : MonoBehaviour
 
             _isWatching = !_isWatching;
             _animator.SetBool(IsWatchingHash,_isWatching);
+            watchState?.Invoke(this,_isWatching); // signal the change to others
         }
     }
 
